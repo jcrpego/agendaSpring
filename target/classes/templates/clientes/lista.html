@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2>Clientes</h2>
+
+    <form class="mb-3" th:action="@{/clientes}" method="get">
+        <input type="text" name="nome" class="form-control d-inline-block w-auto" placeholder="Buscar por nome" th:value="${nome}">
+        <button class="btn btn-primary">Buscar</button>
+    </form>
+
+    <a href="/clientes/novo" class="btn btn-success mb-3">Novo Cliente</a>
+
+    <table class="table table-bordered table-striped table-hover bg-white shadow-sm">
+        <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cliente : ${clientes}">
+            <td th:text="${cliente.id}">1</td>
+            <td th:text="${cliente.nome}">Nome</td>
+            <td th:text="${cliente.email}">email@exemplo.com</td>
+            <td>
+                <a th:href="@{'/clientes/editar/' + ${cliente.id}}" class="btn btn-primary btn-sm me-1">Editar</a>
+                <a th:href="@{'/clientes/excluir/' + ${cliente.id}}" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${clientes.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/clientes(page=${clientes.number - 1}, nome=${nome})}">Anterior</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(0, clientes.totalPages - 1)}" th:classappend="${clientes.number == i} ? 'active'">
+                <a class="page-link" th:href="@{/clientes(page=${i}, nome=${nome})}" th:text="${i + 1}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${clientes.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/clientes(page=${clientes.number + 1}, nome=${nome})}">Próximo</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Menu inferior com os links solicitados -->
+    <div class="mt-4">
+        <a href="/clientes" class="btn btn-primary me-2">Clientes</a>
+        <a href="/agendamentos" class="btn btn-primary me-2">Agendamentos</a>
+        <a href="/logout" class="btn btn-danger">Sair</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+com\example\demo\AgendaApplication.class
+com\example\demo\controller\ClienteController.class
+com\example\demo\repository\AgendamentoRepository.class
+com\example\demo\controller\AgendamentoController.class
+com\example\demo\controller\HomeController.class
+com\example\demo\repository\ClienteRepository.class
+com\example\demo\model\Cliente.class
+com\example\demo\dto\ClienteDTO.class
+com\example\demo\security\SecurityConfig.class
+com\example\demo\model\Agendamento.class

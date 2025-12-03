@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Agendamento</title>
+</head>
+<body>
+
+<h1 th:text="${agendamento.id == null ? 'Novo Agendamento' : 'Editar Agendamento'}"></h1>
+
+<form th:action="@{/agendamentos}" th:object="${agendamento}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Data:</label>
+    <input type="date" th:field="*{data}" required>
+    <br><br>
+
+    <label>Serviço:</label>
+    <input type="text" th:field="*{servico}" required>
+    <br><br>
+
+    <label>Cliente:</label>
+    <select th:field="*{cliente.id}">
+        <option value="">Selecione...</option>
+        <option th:each="c : ${clientes}"
+                th:value="${c.id}"
+                th:text="${c.nome}">
+        </option>
+    </select>
+    <br><br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<br>
+<a href="/agendamentos">Voltar</a>
+
+</body>
+</html>
